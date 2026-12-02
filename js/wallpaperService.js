@@ -234,7 +234,10 @@
       const filename = cleanSrc.split('/').pop();
       const isVideo = config.isVideo === true || cleanSrc.endsWith('.mp4') || cleanSrc.endsWith('.webm');
       const mixSrc = config.mixSrc ? config.mixSrc.trim().replace(/\\/g, '/') : (isVideo ? cleanSrc : `assets/wallpapers/mixup/${filename}`);
-      const thumb = config.thumb ? config.thumb.trim().replace(/\\/g, '/') : (isVideo ? cleanSrc.replace(/\.(mp4|webm)$/i, '_thumb.jpg') : cleanSrc);
+      const defaultThumb = isVideo 
+        ? cleanSrc.replace(/\.(mp4|webm)$/i, '_thumb.jpg') 
+        : (cleanSrc.startsWith('assets/wallpapers/') ? `assets/wallpapers/thumbs/${filename}` : cleanSrc);
+      const thumb = config.thumb ? config.thumb.trim().replace(/\\/g, '/') : defaultThumb;
 
       // 4. Construct Final Normalized Wallpaper Record
       const record = {

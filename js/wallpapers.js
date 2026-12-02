@@ -15,6 +15,7 @@ const INITIAL_WALLPAPERS = [
     category: 'Luxury Cars',
     src: 'assets/wallpapers/luxury/mercedes_maybach_s_580_4matic.jpg',
     mixSrc: 'assets/wallpapers/mixup/mercedes_maybach_s_580_4matic.jpg',
+    thumb: 'assets/wallpapers/thumbs/mercedes_maybach_s_580_4matic.jpg',
     meta: '4.0L Biturbo V8 Mild Hybrid • 496 HP • Intelligent AWD',
     camera: 'SONY A7R V // 85MM F/1.4 GM',
     isBuiltin: true
@@ -25,6 +26,7 @@ const INITIAL_WALLPAPERS = [
     category: 'Luxury Cars',
     src: 'assets/wallpapers/luxury/mercedes-maybach-sl.jpg',
     mixSrc: 'assets/wallpapers/mixup/mercedes-maybach-sl.jpg',
+    thumb: 'assets/wallpapers/thumbs/mercedes-maybach-sl.jpg',
     meta: '4.0L Biturbo V8 • 577 HP • Open-Air Grand Touring Roadster',
     camera: 'SONY A1 // 70-200MM F/2.8 GM II',
     isBuiltin: true
@@ -35,6 +37,7 @@ const INITIAL_WALLPAPERS = [
     category: 'Luxury Cars',
     src: 'assets/wallpapers/luxury/maserati-granturismo.jpg',
     mixSrc: 'assets/wallpapers/mixup/maserati-granturismo.jpg',
+    thumb: 'assets/wallpapers/thumbs/maserati-granturismo.jpg',
     meta: '3.0L Twin-Turbo Nettuno V6 • 542 HP • Italian Grand Tourer',
     camera: 'CANON R5 // 50MM F/1.2L',
     isBuiltin: true
@@ -49,6 +52,7 @@ const INITIAL_WALLPAPERS = [
     category: 'Sports Cars',
     src: 'assets/wallpapers/sports/porsche_911_turbo_s.jpg',
     mixSrc: 'assets/wallpapers/mixup/porsche_911_turbo_s.jpg',
+    thumb: 'assets/wallpapers/thumbs/porsche_911_turbo_s.jpg',
     meta: '3.8L Twin-Turbo Flat-6 • 640 HP • 0-60 in 2.6s',
     camera: 'CANON R5 // 24-70MM F/2.8L',
     isBuiltin: true
@@ -59,6 +63,7 @@ const INITIAL_WALLPAPERS = [
     category: 'Sports Cars',
     src: 'assets/wallpapers/sports/porsche_911_carrera_gts.jpg',
     mixSrc: 'assets/wallpapers/mixup/porsche_911_carrera_gts.jpg',
+    thumb: 'assets/wallpapers/thumbs/porsche_911_carrera_gts.jpg',
     meta: '3.6L T-Hybrid Boxer-6 • 532 HP • Sport Chrono Package',
     camera: 'LEICA M11 // 35MM APO-SUMMICRON',
     isBuiltin: true
@@ -69,6 +74,7 @@ const INITIAL_WALLPAPERS = [
     category: 'Sports Cars',
     src: 'assets/wallpapers/sports/porsche_911_carrera_t.jpg',
     mixSrc: 'assets/wallpapers/mixup/porsche_911_carrera_t.jpg',
+    thumb: 'assets/wallpapers/thumbs/porsche_911_carrera_t.jpg',
     meta: '3.0L Twin-Turbo Flat-6 • 388 HP • Lightweight 6-Speed Manual',
     camera: 'FUJIFILM GFX 100S // 45MM F/2.8',
     isBuiltin: true
@@ -79,6 +85,7 @@ const INITIAL_WALLPAPERS = [
     category: 'Sports Cars',
     src: 'assets/wallpapers/sports/ferrari_back_view.jpg',
     mixSrc: 'assets/wallpapers/mixup/ferrari_back_view.jpg',
+    thumb: 'assets/wallpapers/thumbs/ferrari_back_view.jpg',
     meta: '3.9L Twin-Turbo V8 • 710 HP • Quad Titanium Exhaust',
     camera: 'SONY A7R V // 85MM F/1.4 GM',
     isBuiltin: true
@@ -89,6 +96,7 @@ const INITIAL_WALLPAPERS = [
     category: 'Sports Cars',
     src: 'assets/wallpapers/sports/ferrari-portofino.jpg',
     mixSrc: 'assets/wallpapers/mixup/ferrari-portofino.jpg',
+    thumb: 'assets/wallpapers/thumbs/ferrari-portofino.jpg',
     meta: '3.9L Twin-Turbo V8 • 612 HP • 8-Speed Dual Clutch Spider',
     camera: 'HASSELBLAD X2D // 55MM F/2.5',
     isBuiltin: true
@@ -99,6 +107,7 @@ const INITIAL_WALLPAPERS = [
     category: 'Sports Cars',
     src: 'assets/wallpapers/sports/bmw_m4.jpg',
     mixSrc: 'assets/wallpapers/mixup/bmw_m4.jpg',
+    thumb: 'assets/wallpapers/thumbs/bmw_m4.jpg',
     meta: '3.0L M TwinPower Turbo Inline-6 • 503 HP • M xDrive',
     camera: 'NIKON Z9 // 35MM F/1.8 S',
     isBuiltin: true
@@ -109,6 +118,7 @@ const INITIAL_WALLPAPERS = [
     category: 'Sports Cars',
     src: 'assets/wallpapers/sports/bmw_m4_g82_green.jpg',
     mixSrc: 'assets/wallpapers/mixup/bmw_m4_g82_green.jpg',
+    thumb: 'assets/wallpapers/thumbs/bmw_m4_g82_green.jpg',
     meta: '3.0L M TwinPower Turbo S58 • 503 HP • Isle of Man Green',
     camera: 'CANON R5 // 24-70MM F/2.8L',
     isBuiltin: true
@@ -119,6 +129,7 @@ const INITIAL_WALLPAPERS = [
     category: 'Sports Cars',
     src: 'assets/wallpapers/sports/mercedes_benz_sls_amg.jpg',
     mixSrc: 'assets/wallpapers/mixup/mercedes_benz_sls_amg.jpg',
+    thumb: 'assets/wallpapers/thumbs/mercedes_benz_sls_amg.jpg',
     meta: '6.2L Naturally Aspirated V8 • 563 HP • Iconic Gullwing Doors',
     camera: 'LEICA M11 // 50MM NOCTILUX',
     isBuiltin: true
@@ -129,6 +140,7 @@ const INITIAL_WALLPAPERS = [
     category: 'Sports Cars',
     src: 'assets/wallpapers/sports/porsche_911_gt3_snow.jpg',
     mixSrc: 'assets/wallpapers/mixup/porsche_911_gt3_snow.jpg',
+    thumb: 'assets/wallpapers/thumbs/porsche_911_gt3_snow.jpg',
     meta: '4.0L High-Revving Boxer-6 • 500 HP • Alpine Mountain Pass',
     camera: 'FUJIFILM GFX 100 II // 45MM F/2.8',
     isBuiltin: true
@@ -139,6 +151,7 @@ const INITIAL_WALLPAPERS = [
     category: 'Sports Cars',
     src: 'assets/wallpapers/sports/porsche_911_sport_classic_front.jpg',
     mixSrc: 'assets/wallpapers/mixup/porsche_911_sport_classic_front.jpg',
+    thumb: 'assets/wallpapers/thumbs/porsche_911_sport_classic_front.jpg',
     meta: '3.7L Twin-Turbo Flat-6 • 543 HP • Heritage Design Edition',
     camera: 'LEICA SL2 // 50MM F/1.4 SUMMILUX',
     isBuiltin: true
@@ -149,6 +162,7 @@ const INITIAL_WALLPAPERS = [
     category: 'Sports Cars',
     src: 'assets/wallpapers/sports/porsche_911_sport_classic_profile.jpg',
     mixSrc: 'assets/wallpapers/mixup/porsche_911_sport_classic_profile.jpg',
+    thumb: 'assets/wallpapers/thumbs/porsche_911_sport_classic_profile.jpg',
     meta: '3.7L Twin-Turbo Flat-6 • 7-Speed Manual • Ducktail Spoiler',
     camera: 'HASSELBLAD X2D 100C // 80MM F/1.9',
     isBuiltin: true
@@ -163,6 +177,7 @@ const INITIAL_WALLPAPERS = [
     category: 'Off-Road & SUVs',
     src: 'assets/wallpapers/offroad/land-rover-defender.jpg',
     mixSrc: 'assets/wallpapers/mixup/land-rover-defender.jpg',
+    thumb: 'assets/wallpapers/thumbs/land-rover-defender.jpg',
     meta: '3.0L Turbocharged i6 MHEV • 395 HP • Terrain Response 2',
     camera: 'CANON R5 // 70-200MM F/2.8L',
     isBuiltin: true
@@ -173,6 +188,7 @@ const INITIAL_WALLPAPERS = [
     category: 'Off-Road & SUVs',
     src: 'assets/wallpapers/offroad/mercedes_amg_g63_running.jpg',
     mixSrc: 'assets/wallpapers/mixup/mercedes_amg_g63_running.jpg',
+    thumb: 'assets/wallpapers/thumbs/mercedes_amg_g63_running.jpg',
     meta: '4.0L Handcrafted Biturbo V8 • 577 HP • Highway Action Shot',
     camera: 'HASSELBLAD H6D // 50MM F/2.8',
     isBuiltin: true
@@ -187,6 +203,7 @@ const INITIAL_WALLPAPERS = [
     category: 'Classic Cars',
     src: 'assets/wallpapers/classic/shelby_gt500_1967.jpg',
     mixSrc: 'assets/wallpapers/mixup/shelby_gt500_1967.jpg',
+    thumb: 'assets/wallpapers/thumbs/shelby_gt500_1967.jpg',
     meta: '428 Police Interceptor V8 • 355 HP • 4-Speed Toploader',
     camera: 'HASSELBLAD 500C // 80MM PLANAR',
     isBuiltin: true
@@ -197,6 +214,7 @@ const INITIAL_WALLPAPERS = [
     category: 'Classic Cars',
     src: 'assets/wallpapers/classic/shelby_gt350_classic.jpg',
     mixSrc: 'assets/wallpapers/mixup/shelby_gt350_classic.jpg',
+    thumb: 'assets/wallpapers/thumbs/shelby_gt350_classic.jpg',
     meta: '289 CID K-Code HiPo V8 • 306 HP • Wimbledon White & Guardsman Blue',
     camera: 'HASSELBLAD 500C/M // 80MM F/2.8',
     isBuiltin: true
@@ -314,6 +332,61 @@ const INITIAL_WALLPAPERS = [
     isVideo: true,
     meta: 'Mid-Engine Architecture • Floating Volumes Design • Vision Model',
     camera: 'ARRI ALEXA MINI LF // 35MM ANAMORPHIC',
+    isBuiltin: true
+  },
+  {
+    id: 'builtin-vid-16',
+    name: 'Ferrari Portofino M',
+    category: 'Videos',
+    src: 'assets/videos/ferrari_porfino.mp4',
+    thumb: 'assets/videos/ferrari_porfino_thumb.jpg',
+    isVideo: true,
+    meta: '3.9L Twin-Turbo V8 • 612 HP • Retractable Hardtop Gran Turismo',
+    camera: 'RED V-RAPTOR 8K // 50MM T1.5 CINE',
+    isBuiltin: true
+  },
+  {
+    id: 'builtin-vid-17',
+    name: 'Porsche 911 Turbo S Dynamic Drive',
+    category: 'Videos',
+    src: 'assets/videos/porsche_911.mp4',
+    thumb: 'assets/videos/porsche_911_thumb.jpg',
+    isVideo: true,
+    meta: '3.7L Twin-Turbo Flat-6 • 640 HP • All-Wheel Drive Precision',
+    camera: 'SONY VENICE 2 // 50MM T1.5 CINE',
+    isBuiltin: true
+  },
+  {
+    id: 'builtin-vid-18',
+    name: 'Mercedes-AMG SL Roadster',
+    category: 'Videos',
+    src: 'assets/videos/mercedes_sl_new.mp4',
+    thumb: 'assets/videos/mercedes_sl_new_thumb.jpg',
+    isVideo: true,
+    meta: '4.0L Biturbo V8 • 577 HP • Open-Air Grand Touring Performance',
+    camera: 'ARRI ALEXA MINI LF // 35MM ANAMORPHIC',
+    isBuiltin: true
+  },
+  {
+    id: 'builtin-vid-19',
+    name: 'Ferrari Portofino Cinematic Drive',
+    category: 'Videos',
+    src: 'assets/videos/ferrari_portofino_new.mp4',
+    thumb: 'assets/videos/ferrari_portofino_new_thumb.jpg',
+    isVideo: true,
+    meta: '3.9L Twin-Turbo V8 • 612 HP • Open-Top Grand Touring Motion',
+    camera: 'RED V-RAPTOR 8K // 50MM T1.5 CINE',
+    isBuiltin: true
+  },
+  {
+    id: 'builtin-vid-20',
+    name: 'Porsche 911 Black Edition',
+    category: 'Videos',
+    src: 'assets/videos/porsche_black.mp4',
+    thumb: 'assets/videos/porsche_black_thumb.jpg',
+    isVideo: true,
+    meta: '3.0L Twin-Turbo Flat-6 • Stealth Obsidian Finish • Night Motion',
+    camera: 'SONY VENICE 2 // 35MM ANAMORPHIC',
     isBuiltin: true
   }
 ];

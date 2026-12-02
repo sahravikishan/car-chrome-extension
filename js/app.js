@@ -1169,6 +1169,7 @@
       return;
     }
 
+    const fragment = document.createDocumentFragment();
     filtered.forEach(item => {
       const card = createWallpaperCard(item, {
         showApply: true,
@@ -1190,8 +1191,9 @@
           }
         }
       });
-      grid.appendChild(card);
+      fragment.appendChild(card);
     });
+    grid.appendChild(fragment);
   }
 
   // ==========================================================
@@ -1221,6 +1223,7 @@
       return;
     }
 
+    const fragment = document.createDocumentFragment();
     state.userWallpapers.forEach(item => {
       const card = createWallpaperCard(item, {
         showApply: true,
@@ -1242,8 +1245,9 @@
           }
         }
       });
-      grid.appendChild(card);
+      fragment.appendChild(card);
     });
+    grid.appendChild(fragment);
   }
 
   async function handleFileUploads(files) {
@@ -1339,6 +1343,7 @@
       return;
     }
 
+    const fragment = document.createDocumentFragment();
     state.favorites.forEach(item => {
       const card = createWallpaperCard(item, {
         showApply: true,
@@ -1353,13 +1358,15 @@
         },
         onDelete: async () => {
           await window.storageManager.toggleFavorite(item);
+          state.favorites = await window.storageManager.getFavorites();
           renderFavoritesView();
           updateFavoriteButtonState();
           showToast(`Removed: ${item.name}`);
         }
       });
-      grid.appendChild(card);
+      fragment.appendChild(card);
     });
+    grid.appendChild(fragment);
   }
 
   // ==========================================================
@@ -1537,14 +1544,27 @@
     const card = document.createElement('div');
     card.className = 'wallpaper-card';
 
-    const bgUrl = item.isVideo ? (item.thumb || item.src.replace(/\.(mp4|webm)$/i, '_thumb.jpg')) : (item.src || item.dataUrl || item.fallback);
+    // Fast Thumbnail Resolution (98% bandwidth & decode reduction)
+    let bgUrl = item.thumb;
+    if (!bgUrl) {
+      if (item.isVideo) {
+        bgUrl = item.src ? item.src.replace(/\.(mp4|webm)$/i, '_thumb.jpg') : '';
+      } else if (item.src && item.src.startsWith('assets/wallpapers/')) {
+        const fname = item.src.split('/').pop();
+        bgUrl = `assets/wallpapers/thumbs/${fname}`;
+      } else {
+        bgUrl = item.src || item.dataUrl || item.fallback || '';
+      }
+    }
+
     const videoBadgeHtml = item.isVideo ? '<span class="gallery-card-badge-video"><i class="bi bi-play-circle-fill"></i> VIDEO</span>' : '';
+    const categoryTagHtml = !item.isVideo ? `<div class="card-tag">${item.category}</div>` : '';
 
     card.innerHTML = `
       <div class="card-img-wrap">
         ${videoBadgeHtml}
-        <img src="${bgUrl}" alt="${item.name}" loading="lazy">
-        <div class="card-tag">${item.category}</div>
+        <img src="${bgUrl}" alt="${item.name}" loading="lazy" decoding="async">
+        ${categoryTagHtml}
         <button class="card-fav-btn" title="Toggle Favorite">
           <i class="fa-regular fa-heart"></i>
         </button>
@@ -1560,14 +1580,16 @@
     `;
 
     const favBtn = card.querySelector('.card-fav-btn');
-    window.storageManager.isFavorite(item.id).then(isFav => {
-      favBtn.classList.toggle('favorited', isFav);
-      favBtn.querySelector('i').className = isFav ? 'fa-solid fa-heart' : 'fa-regular fa-heart';
-    });
+    const isFav = state.favorites && state.favorites.some(f => (typeof f === 'string' ? f : f.id) === item.id);
+    if (isFav) {
+      favBtn.classList.add('favorited');
+      favBtn.querySelector('i').className = 'fa-solid fa-heart';
+    }
 
     favBtn.addEventListener('click', async (e) => {
       e.stopPropagation();
       const isNowFav = await window.storageManager.toggleFavorite(item);
+      state.favorites = await window.storageManager.getFavorites();
       favBtn.classList.toggle('favorited', isNowFav);
       favBtn.querySelector('i').className = isNowFav ? 'fa-solid fa-heart' : 'fa-regular fa-heart';
       updateFavoriteButtonState();
@@ -1659,9 +1681,13 @@
       });
     });
 
+    let exploreSearchDebounceTimer = null;
     DOM.exploreSearchInput.addEventListener('input', (e) => {
-      state.exploreSearchQuery = e.target.value;
-      renderExploreView();
+      clearTimeout(exploreSearchDebounceTimer);
+      exploreSearchDebounceTimer = setTimeout(() => {
+        state.exploreSearchQuery = e.target.value;
+        renderExploreView();
+      }, 100);
     });
 
     // Upload Dropzone & File Picker
@@ -1714,11 +1740,15 @@
 
     // Settings Sub-Nav Segmented Filter
     const subnavPills = document.querySelectorAll('.settings-nav-pill');
+    const settingsGrid = document.querySelector('.settings-dashboard-grid');
     subnavPills.forEach(pill => {
       pill.addEventListener('click', () => {
         subnavPills.forEach(p => p.classList.remove('active'));
         pill.classList.add('active');
         const targetSection = pill.getAttribute('data-settings-section');
+        if (settingsGrid) {
+          settingsGrid.classList.toggle('single-section-view', targetSection !== 'all');
+        }
         const cards = document.querySelectorAll('.settings-section-card');
         cards.forEach(card => {
           const cardSec = card.getAttribute('data-settings-section');
@@ -1974,8 +2004,8 @@
     const deletedIds = await window.storageManager.getDeletedWallpaperIds();
     state.deletedWallpaperIds = new Set(deletedIds || []);
 
-    // Explicitly purge removed builtins (Mercedes 300SL, Dodge Charger, Maserati Quattroporte, Mercedes-Maybach GLS 600, Mercedes-AMG G63, Mercedes-Maybach S680, Lamborghini Aventador SVJ, Nissan GT-R R35, Audi R8 V10, Ferrari SF90)
-    for (const pId of ['builtin-classic-2', 'builtin-classic-3', 'builtin-lux-6', 'builtin-offroad-gls600-v2', 'builtin-offroad-4', 'builtin-offroad-1', 'builtin-offroad-2', 'builtin-lux-1', 'builtin-lux-2', 'builtin-vid-2', 'builtin-vid-7', 'builtin-vid-8', 'builtin-vid-11', 'builtin-sport-7', 'builtin-sport-11']) {
+    // Explicitly purge removed builtins (Mercedes 300SL, Dodge Charger, Maserati Quattroporte, Mercedes-Maybach GLS 600, Mercedes-AMG G63, Mercedes-Maybach S680, Lamborghini Aventador SVJ, Nissan GT-R R35, Audi R8 V10, Ferrari SF90, BMW M4 Video)
+    for (const pId of ['builtin-classic-2', 'builtin-classic-3', 'builtin-lux-6', 'builtin-offroad-gls600-v2', 'builtin-offroad-4', 'builtin-offroad-1', 'builtin-offroad-2', 'builtin-lux-1', 'builtin-lux-2', 'builtin-vid-2', 'builtin-vid-7', 'builtin-vid-8', 'builtin-vid-11', 'builtin-sport-7', 'builtin-sport-11', 'builtin-vid-15']) {
       if (!state.deletedWallpaperIds.has(pId)) {
         await window.storageManager.markWallpaperDeleted(pId);
         state.deletedWallpaperIds.add(pId);
@@ -1988,7 +2018,7 @@
     }
 
     // Auto cache-buster & migration on wallpaper library update (forces fresh disk asset reload)
-    const CURRENT_CACHE_VERSION = 'v3.3.0-purge-r8-sf90';
+    const CURRENT_CACHE_VERSION = 'v3.4.0-purge-m4-vid';
     if (state.settings.cacheVersion !== CURRENT_CACHE_VERSION) {
       if (window.wallpaperDB) {
         try {

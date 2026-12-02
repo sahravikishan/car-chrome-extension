@@ -181,9 +181,9 @@
 
     <!-- TAB 2: EXPLORE WALLPAPERS -->
     <div class="hub-tab-panel" id="tab-panel-explore">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 20px; gap: 16px; flex-wrap:wrap;">
-        <input type="text" id="explore-search-input" class="form-control" style="max-width: 340px;" placeholder="Search car name or maker...">
-        <div style="display:flex; gap:6px;">
+      <div class="explore-toolbar">
+        <input type="text" id="explore-search-input" class="form-control explore-search-input" placeholder="Search car name or maker...">
+        <div class="explore-filter-group">
           <button class="btn-hub-action active-filter" data-filter="MIX">All</button>
           <button class="btn-hub-action" data-filter="Luxury Cars">Luxury</button>
           <button class="btn-hub-action" data-filter="Sports Cars">Sports</button>
@@ -205,7 +205,7 @@
         <p style="font-size: 12px; color: var(--text-secondary);">Supports JPG, JPEG, PNG, WEBP (Stored in IndexedDB)</p>
         <input type="file" id="file-picker-input" multiple accept="image/jpeg,image/png,image/webp" style="display: none;">
         
-        <div style="display:grid; grid-template-columns: 2fr 1fr; gap:12px; max-width:540px; margin: 16px auto 0; text-align:left;" id="upload-meta-container">
+        <div class="upload-meta-grid" id="upload-meta-container">
           <div class="form-group" style="margin:0;">
             <label>Title (Optional)</label>
             <input type="text" id="upload-custom-title" class="form-control" placeholder="Leave blank to use filename">
