@@ -33,7 +33,9 @@
 | Capability | Technical Description | Status |
 |---|---|:---:|
 | **Cinematic Video Engine** | Native 16:9 widescreen video loops with audio stripped (`-an`) for silent ambient motion. | <img src="https://img.shields.io/badge/Status-Active-brightgreen?style=flat-square" alt="Active"> |
+| **Instant Thumbnail Gallery** | Dedicated 640px pre-rendered thumbnails + `content-visibility` for zero-lag Explore scrolling. | <img src="https://img.shields.io/badge/Status-Active-brightgreen?style=flat-square" alt="Active"> |
 | **Client-Side Acceleration** | Pre-decodes upcoming wallpapers directly into GPU memory via `ImageOptimizer` with zero flash. | <img src="https://img.shields.io/badge/Status-Active-brightgreen?style=flat-square" alt="Active"> |
+| **Cockpit Settings Center** | Segmented multi-column dashboard with per-category Sequence, Shuffle, and Single-Image lock. | <img src="https://img.shields.io/badge/Status-Active-brightgreen?style=flat-square" alt="Active"> |
 | **Strict Category Isolation** | Photos and Videos are strictly segregated; MIX category exclusively cycles still photos. | <img src="https://img.shields.io/badge/Status-Active-brightgreen?style=flat-square" alt="Active"> |
 | **Memory & Category Persistence** | Remembers selected category across tab reloads and browser restarts without resetting. | <img src="https://img.shields.io/badge/Status-Active-brightgreen?style=flat-square" alt="Active"> |
 | **Transparent Omnibox Search** | Floating transparent search bar with Google queries, direct URL navigation, and speech input. | <img src="https://img.shields.io/badge/Status-Active-brightgreen?style=flat-square" alt="Active"> |
@@ -54,6 +56,13 @@
 
 <br><br>
 
+### Live Ambient 16:9 Video Playback
+*Silent widescreen automotive motion backgrounds playing smoothly behind the minimalist search bar and app dock.*
+<br>
+<img src="docs/screenshots/video_playback.png" alt="Live Ambient Video Background" width="90%" style="border-radius:10px; border: 1px solid rgba(212,175,55,0.3);">
+
+<br><br>
+
 ### Slide-Over Cinematic Hub
 *Switch between Luxury, Sports, Classic, Off-Road, and Videos with independent rotation and display modes.*
 <br>
@@ -61,17 +70,24 @@
 
 <br><br>
 
-### Explore Gallery & Ambient Motion
-*Browse high-definition video backgrounds with live preview thumbnails, technical engine specs, and cine camera metadata.*
+### Explore Wallpapers Gallery
+*Uniformly aligned, thumbnail-accelerated gallery with instant category filtering and debounced search.*
 <br>
-<img src="docs/screenshots/hub_explore_videos.png" alt="Explore Gallery" width="90%" style="border-radius:10px; border: 1px solid rgba(212,175,55,0.3);">
+<img src="docs/screenshots/hub_explore_wallpapers.png" alt="Explore Wallpapers Gallery" width="90%" style="border-radius:10px; border: 1px solid rgba(255,255,255,0.1);">
 
 <br><br>
 
-### Granular Configuration Engine
-*Fine-tune rotation intervals (10s to 15m), wallpaper fit mode, dock icon sizes, and offline database storage.*
+### Explore Videos & Ambient Motion
+*Browse 15 high-definition video backgrounds with live preview thumbnails, engine specs, and cine camera metadata.*
 <br>
-<img src="docs/screenshots/hub_settings.png" alt="Settings Panel" width="90%" style="border-radius:10px; border: 1px solid rgba(255,255,255,0.1);">
+<img src="docs/screenshots/hub_explore_videos.png" alt="Explore Videos Gallery" width="90%" style="border-radius:10px; border: 1px solid rgba(212,175,55,0.3);">
+
+<br><br>
+
+### Cockpit Command Center Settings
+*Segmented multi-column settings dashboard for rotation intervals, fit modes, video playback, and category locks.*
+<br>
+<img src="docs/screenshots/hub_settings.png" alt="Settings Cockpit Panel" width="90%" style="border-radius:10px; border: 1px solid rgba(255,255,255,0.1);">
 
 </div>
 
@@ -80,21 +96,26 @@
 ## Curated Machine Collection
 
 <details open>
-<summary><b>Cinematic Video Backgrounds (Dedicated Category)</b></summary>
+<summary><b>Cinematic Video Backgrounds (15 Dedicated 16:9 Loops)</b></summary>
 <br>
 
-All video backgrounds are rendered in 16:9 widescreen landscape with audio tracks permanently stripped for silent, non-intrusive viewing:
+All video backgrounds are rendered in 16:9 widescreen landscape with audio tracks permanently stripped (`-an`) for silent, non-intrusive viewing:
 
 - **Ferrari 812 Superfast** — *6.5L Naturally Aspirated V12 • 789 HP*
 - **Ferrari F40 Heritage Masterpiece** — *2.9L Twin-Turbo V8 • 471 HP*
+- **Ferrari Portofino M** — *3.9L Twin-Turbo V8 • 612 HP • Retractable Hardtop Gran Turismo*
+- **Ferrari Portofino Cinematic Drive** — *3.9L Twin-Turbo V8 • 612 HP • Open-Top Grand Touring Motion*
+- **Porsche 911 Turbo S Dynamic Drive** — *3.7L Twin-Turbo Flat-6 • 640 HP • All-Wheel Drive Precision*
+- **Porsche 911 Black Edition** — *3.0L Twin-Turbo Flat-6 • Stealth Obsidian Finish • Night Motion*
 - **Porsche Mission S Hypercar Concept** — *Vision Model • Floating Volumes Architecture*
+- **Mercedes-AMG SL Roadster** — *4.0L Biturbo V8 • 577 HP • Open-Air Grand Touring Performance*
+- **Mercedes-AMG GT Mountain Pass** — *4.0L Biturbo V8 • 577 HP • Alpine Ridge Canyon Carving*
+- **Mercedes-Benz 300 SL Gullwing** — *3.0L Inline-6 • 240 HP • Legendary 1954 Gullwing Doors*
 - **Chevrolet Corvette C8 Stingray** — *6.2L LT2 V8 • 495 HP • Mid-Engine American Supercar*
 - **Ford Mustang GT Drift** — *5.0L Coyote V8 • 480 HP • High-Speed Tire Smoke*
 - **1969 Ford Mustang Fastback** — *351 Cleveland V8 • 300 HP • Classic American Muscle*
 - **Rolls-Royce Heritage Classic & Modern** — *6.75L Twin-Turbo V12 & Classic Phantom*
 - **Rolls-Royce Ghost Black Badge** — *6.75L Twin-Turbo V12 • 592 HP • Dark Luxury Cruiser*
-- **Mercedes-AMG GT Mountain Pass** — *4.0L Biturbo V8 • 577 HP • Alpine Ridge Canyon Carving*
-- **Mercedes-Benz 300 SL Gullwing** — *3.0L Inline-6 • 240 HP • Legendary 1954 Gullwing Doors*
 
 </details>
 
@@ -112,12 +133,13 @@ All video backgrounds are rendered in 16:9 widescreen landscape with audio track
   - Porsche 911 Sport Classic (Front View & Profile View)
   - Ferrari F8 Tributo & Portofino M
   - Mercedes-Benz SLS AMG Gullwing
-  - BMW M4 Convertible & BMW M4 Competition G82 Green
+  - BMW M4 Competition Coupé & BMW M4 Competition G82 Green
 - **Classic Cars:**
   - 1967 Shelby Mustang GT500
   - 1965 Shelby Mustang GT350
 - **Off-Road & SUVs:**
   - Land Rover Defender 110 X
+  - Mercedes-AMG G 63 Dynamic Motion
 - **MIX Category:**
   - Dynamically rotates all verified photography without duplicates.
 
@@ -163,24 +185,26 @@ All video backgrounds are rendered in 16:9 widescreen landscape with audio track
 ├── newtab.html                # Main New Tab document
 ├── README.md                  # Project documentation
 ├── docs/
-│   └── screenshots/           # 1080p high-resolution UI captures
-│       ├── homepage.png       # Main new tab dashboard
-│       ├── hub_categories.png # Hub overlay with category controls
+│   └── screenshots/              # 1080p high-resolution UI & video captures
+│       ├── homepage.png          # Main new tab dashboard
+│       ├── video_playback.png    # Live 16:9 ambient video background
+│       ├── hub_categories.png    # Hub overlay with category controls
+│       ├── hub_explore_wallpapers.png # Accelerated wallpaper gallery grid
 │       ├── hub_explore_videos.png # Live video background cards
-│       └── hub_settings.png   # Advanced configuration panel
+│       └── hub_settings.png      # Cockpit Command Center settings panel
 ├── css/
-│   └── cinematic.css          # Design system & dark cinema aesthetics
+│   └── cinematic.css             # Design system & dark cinema aesthetics
 ├── js/
-│   ├── app.js                 # Primary UI controller & event orchestrator
-│   ├── db.js                  # IndexedDB database manager for custom uploads
-│   ├── imageOptimizer.js      # GPU pre-decoder & WebP compression engine
-│   ├── storage.js             # chrome.storage.local persistence wrapper
-│   ├── wallpapers.js          # Built-in wallpaper & video registry
-│   └── wallpaperService.js    # Reactive state & subscription service
+│   ├── app.js                    # Primary UI controller & event orchestrator
+│   ├── db.js                     # IndexedDB database manager for custom uploads
+│   ├── imageOptimizer.js         # GPU pre-decoder & WebP compression engine
+│   ├── storage.js                # chrome.storage.local persistence wrapper
+│   ├── wallpapers.js             # Built-in wallpaper & video registry
+│   └── wallpaperService.js       # Reactive state & subscription service
 └── assets/
-    ├── icons/                 # Toolbar & application brand SVGs
-    ├── videos/                # Ambient 16:9 video loops (*.mp4 & *_thumb.jpg)
-    └── wallpapers/            # Curated car photography by category
+    ├── icons/                    # Toolbar & application brand SVGs
+    ├── videos/                   # Ambient 16:9 video loops (*.mp4 & *_thumb.jpg)
+    └── wallpapers/               # Curated car photography & 640px thumbs/
 ```
 
 ---
